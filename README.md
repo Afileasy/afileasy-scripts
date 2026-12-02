@@ -25,6 +25,11 @@ Optional Stripe plugin — stamps the referral id onto Payment Links and
 <script src="https://cdn.afileasy.com/v1.2.0/script-stripe.min.js"></script>
 ```
 
+Yampi plugin — reports the open cart's `Yampi.cart_token` with the referral to
+`/yampi/attribute`, so the order is attributed without a coupon. The Afileasy
+app installs it on the store together with the core script when Yampi is
+connected; merchants never paste it by hand.
+
 `https://cdn.afileasy.com/v1/…` also resolves to the latest 1.x build with a
 10-minute edge cache, for installs that prefer automatic patch updates.
 
@@ -97,6 +102,7 @@ src/
   entries/
     core.ts        → script.min.js
     stripe.ts      → script-stripe.min.js
+    yampi.ts       → script-yampi.min.js
 scripts/
   build.mjs        esbuild bundle + SRI/size manifest
   deploy.mjs       Upload to R2, one prefix per release channel
@@ -160,7 +166,7 @@ version instead, or pass `--force` for a deliberate overwrite.
 | `v1.2.0/` | `public, max-age=31536000, immutable` | Production installs |
 | `v1/` | `public, max-age=600, s-maxage=600, stale-while-revalidate=86400` | Auto-updating installs |
 
-Each prefix holds `script.min.js`, `script-stripe.min.js`,
+Each prefix holds `script.min.js`, `script-stripe.min.js`, `script-yampi.min.js`,
 their `.map` files, and `manifest.json`.
 
 ## Cloudflare setup (once)
