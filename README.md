@@ -26,9 +26,11 @@ Optional Stripe plugin — stamps the referral id onto Payment Links and
 ```
 
 Yampi plugin — reports the open cart's `Yampi.cart_token` with the referral to
-`/yampi/attribute`, so the order is attributed without a coupon. The Afileasy
-app installs it on the store together with the core script when Yampi is
-connected; merchants never paste it by hand.
+`/yampi/attribute`, so the order is attributed without a coupon. When the click
+resolved an affiliate coupon, it also adds `promocode=<code>` to the storefront's
+jump to the checkout (via the Navigation API), so the checkout applies it on its
+own. The Afileasy app installs it on the store together with the core script
+when Yampi is connected; merchants never paste it by hand.
 
 `https://cdn.afileasy.com/v1/…` also resolves to the latest 1.x build with a
 10-minute edge cache, for installs that prefer automatic patch updates.
