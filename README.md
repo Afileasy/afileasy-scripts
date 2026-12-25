@@ -71,9 +71,8 @@ the `afileasy_coupon` cookie beside `afileasy_ref`, with the same lifetime, and
 exposes it as `getCoupon()`.
 
 The script never applies the coupon itself: it has no idea what the checkout
-looks like. Storefront integrations read it and apply it — the WooCommerce
-plugin reads the cookie server-side, the Nuvemshop app reads the click response
-directly. A code only reaches the cookie when the API resolved one, so an
+looks like. Storefront integrations read it and apply it — the Nuvemshop
+app, for one, reads the click response directly. A code only reaches the cookie when the API resolved one, so an
 organization without coupon tracking never sees this cookie.
 
 ### Declarative lead capture
